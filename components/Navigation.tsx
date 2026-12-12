@@ -156,10 +156,7 @@ export function Navigation() {
         </div>
       </dialog>
       {path === "/" && (
-        <nav
-          className={current === "skills" ? "rail dark-ink" : "rail"}
-          aria-label="Chapters"
-        >
+        <nav className="rail" aria-label="Chapters">
           {chapters.map(([id, title], i) => (
             <a
               key={id}

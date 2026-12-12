@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useState } from "react";
+import { assetPath } from "@/lib/assets";
 const exitCodes = [
   [
     "0",
@@ -80,12 +81,12 @@ export function Example({ slug }: { slug: string }) {
           ? "GameMetrics / Library summary"
           : "GameChain / Registry interface"}
       </figcaption>
-      <a href={"/" + slug + ".jpg"} target="_blank" rel="noreferrer">
+      <a href={assetPath("/" + slug + ".jpg")} target="_blank" rel="noreferrer">
         <Image
           unoptimized
           width={game ? 610 : 1200}
           height={game ? 397 : 552}
-          src={"/" + slug + ".jpg"}
+          src={assetPath("/" + slug + ".jpg")}
           alt={
             game
               ? "GameMetrics statistics panel with games, playtime, completions and average progress"
