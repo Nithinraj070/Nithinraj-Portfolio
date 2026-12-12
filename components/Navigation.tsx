@@ -4,6 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, ArrowRight, Menu, X, Search } from "lucide-react";
 import { chapters } from "@/data/profile";
+import {
+  getStationForProgress,
+  scrollToChapter,
+  subscribeWorld,
+  worldState,
+} from "@/lib/world-data";
 const links = [
   ...chapters.map(([id, title]) => ({ id, title, url: "/#" + id })),
   { id: "certificates", title: "Certificates", url: "/certificates/" },
@@ -39,23 +45,18 @@ export function Navigation() {
     dialog.current?.showModal();
   };
   useEffect(() => {
+    const onWorld = () => {
+      if (path !== "/") return;
+      const st = getStationForProgress(worldState.progress);
+      const mapped = st.chapter === "philosophy" ? "about" : st.chapter;
+      setCurrent(mapped);
+      setSolid(worldState.progress > 0.02);
+    };
+    const unsub = subscribeWorld(onWorld);
     const onScroll = () => {
-      const sections = chapters.map(([id]) => document.getElementById(id));
-      setSolid(window.scrollY > 50);
-      let id = "home";
-      for (const el of sections)
-        if (
-          el?.offsetHeight &&
-          el.getBoundingClientRect().top < innerHeight * 0.48
-        )
-          id = el.id;
-      if (
-        window.scrollY > 0 &&
-        window.scrollY + innerHeight >=
-          document.documentElement.scrollHeight - 4
-      )
-        id = "contact";
-      setCurrent(id);
+      if (path !== "/") {
+        setSolid(window.scrollY > 50);
+      }
     };
     const onKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
@@ -64,13 +65,11 @@ export function Navigation() {
         else open();
       }
     };
-    const observer = new ResizeObserver(onScroll);
-    observer.observe(document.body);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("keydown", onKey);
     onScroll();
     return () => {
-      observer.disconnect();
+      unsub();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("keydown", onKey);
     };
@@ -146,7 +145,13 @@ export function Navigation() {
             <Link
               href={x.url}
               key={x.id}
-              onClick={() => dialog.current?.close()}
+              onClick={(e) => {
+                dialog.current?.close();
+                if (path === "/" && x.url.startsWith("/#")) {
+                  e.preventDefault();
+                  scrollToChapter(x.id);
+                }
+              }}
             >
               {x.title}
               <ArrowRight size={18} />

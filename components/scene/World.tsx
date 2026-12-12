@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { Component, useEffect, useState, type ReactNode } from "react";
-import { sceneState, subscribeScene, type SceneId } from "@/lib/scene-state";
+import { STATIONS, subscribeWorld, worldState } from "@/lib/world-data";
 
 const UniverseCanvas = dynamic(() => import("./UniverseCanvas"), { ssr: false });
 
@@ -16,21 +16,12 @@ class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   }
 }
 
-const SCENE_LABELS: Record<SceneId, string> = {
-  hero: "01 // SINGULARITY",
-  transform: "02 // FRACTURE & SHIFT",
-  about: "03 // ENGINEERING JOURNEY",
-  projects: "04 // PROJECT UNIVERSE",
-  skills: "05 // TECHNICAL MATRIX",
-  achievements: "06 // TRIVARNA CTF",
-  contact: "07 // EVENT HORIZON",
-};
-
 export function World() {
   const [ready, setReady] = useState(false);
   const [supported, setSupported] = useState(false);
   const [reduced, setReduced] = useState(false);
-  const [sceneLabel, setSceneLabel] = useState(SCENE_LABELS.hero);
+  const [hudLabel, setHudLabel] = useState(STATIONS[0].label);
+  const [progressPct, setProgressPct] = useState(0);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -50,8 +41,9 @@ export function World() {
       }
     });
 
-    const unsub = subscribeScene(() => {
-      setSceneLabel(SCENE_LABELS[sceneState.scene] ?? SCENE_LABELS.hero);
+    const unsub = subscribeWorld(() => {
+      setHudLabel(worldState.activeLabel);
+      setProgressPct(Math.round(worldState.progress * 100));
     });
 
     return () => {
@@ -64,7 +56,6 @@ export function World() {
   return (
     <>
       <div className="universe-backdrop" aria-hidden="true">
-        {/* Graceful fallback obsidian radial installation */}
         <div className={`universe-fallback ${ready ? "is-hidden" : ""}`}>
           <div className="fallback-orb" />
           <div className="fallback-ring ring-a" />
@@ -77,14 +68,14 @@ export function World() {
           </Guard>
         )}
 
-        {/* Subtle cinematic vignette & atmospheric scan */}
         <div className="universe-vignette" />
       </div>
 
-      {/* Persistent spatial telemetry indicator */}
+      {/* Minimal Spatial Telemetry HUD */}
       <div className="scene-hud mono" aria-hidden="true">
         <span className="hud-dot" />
-        <span>{sceneLabel}</span>
+        <span>{hudLabel}</span>
+        <span className="hud-pct">{String(progressPct).padStart(2, "0")}%</span>
       </div>
     </>
   );
