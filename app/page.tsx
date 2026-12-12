@@ -11,7 +11,6 @@ import { profile, skills, principles, result } from "@/data/profile";
 import { World } from "@/components/scene/World";
 import { Ambience, LocalTime, Story } from "@/components/Story";
 import { Projects } from "@/components/Projects";
-import { ContactForm } from "@/components/ContactForm";
 function Hero() {
   return (
     <section className="hero" id="home">
@@ -172,7 +171,6 @@ function Contact() {
         {profile.email}
         <ArrowUpRight />
       </a>
-      {process.env.NEXT_PUBLIC_FORMSPREE_ID && <ContactForm />}
       <div className="end">
         <div>
           <Globe2 size={18} /> Chennai, Tamil Nadu, India <LocalTime />
@@ -204,6 +202,14 @@ export default function Home() {
         <Projects />
         <Skills />
         <Results />
+        <section className="section static-certificates" aria-labelledby="certificates-heading">
+          <p className="eyebrow">A growing collection</p>
+          <div className="static-certificates-row">
+            <h2 id="certificates-heading">Certificates &amp; credentials</h2>
+            <Link href="/certificates/" className="pill">View collection <ArrowUpRight size={18} /></Link>
+          </div>
+          <p>Add new certificates to <code>data/certificates.ts</code> and place their files in <code>public/certificates/</code>. I can help update it when you receive one.</p>
+        </section>
       </main>
       <Contact />
     </>

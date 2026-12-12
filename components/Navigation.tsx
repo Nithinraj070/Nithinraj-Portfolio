@@ -6,7 +6,7 @@ import { ArrowUpRight, ArrowRight, Menu, X, Search } from "lucide-react";
 import { chapters } from "@/data/profile";
 const links = [
   ...chapters.map(([id, title]) => ({ id, title, url: "/#" + id })),
-  { id: "certificates", title: "Certificates", url: "/certificates" },
+  { id: "certificates", title: "Certificates", url: "/certificates/" },
 ];
 export function Mark() {
   return (

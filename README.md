@@ -1,75 +1,49 @@
 # Nithinraj P. — Digital Monolith
 
-Next.js portfolio with a WebGL introduction, engineering case studies and a persistent, owner-managed certificate vault.
+A static Next.js portfolio for GitHub Pages, with an interactive 3D introduction, engineering case studies and a certificate gallery.
 
-## Local development
+## Run locally
 
-Use Node 22.12+ and npm. From the project folder in PowerShell, run
+Use Node 22.12+ and npm.
 
 ```powershell
 npm.cmd ci
 npm.cmd run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). The public site works with no credentials. Initially the [gallery](http://localhost:3000/certificates) is empty and [owner login](http://localhost:3000/admin) indicates that setup is required. No browser storage is used as a substitute for Supabase.
+Open http://localhost:3000. The site is static and needs no environment variables or backend. The 3D sculpture responds to scrolling and pointer movement. The command palette opens with Ctrl+K or Cmd+K. Sound is optional and off by default.
 
-Click the monolith to separate its layers. Scroll normally to move the camera. Use the project controls or swipe between case studies. Ctrl+K or Cmd+K opens section search. Sound starts off. The scene loads on demand, caps pixel ratio, and has a CSS fallback. The reduced-motion media query disables the scroll choreography.
+## GitHub Pages deployment
 
-## One-time setup
+The GitHub Actions workflow builds the static export and publishes it on pushes to `main`. In the repository settings, set **Pages → Build and deployment → GitHub Actions**. The expected URL is https://nithinraj070.github.io/Nithinraj-Portfolio/.
 
-Follow [the vault setup guide](docs/VAULT.md) to create the Supabase owner account, run [the SQL migration](supabase/migrations/202612120001_vault.sql) once and register the owner UUID. Copy [.env.example](.env.example) to `.env.local`. Set the following variables and restart Next.js.
+## Add a certificate
 
-| Variable                      | Purpose                                                                                                                           |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| NEXT_PUBLIC_SUPABASE_URL      | Supabase project URL                                                                                                              |
-| NEXT_PUBLIC_SUPABASE_ANON_KEY | Supabase publishable or legacy anon key                                                                                           |
-| SUPABASE_SERVICE_ROLE_KEY     | Server-only key for streaming published files from the private bucket. Keep this secret                                           |
-| SITE_URL                      | Canonical origin with scheme, for example http://localhost:3000 locally and the real HTTPS origin in production                   |
-| NEXT_PUBLIC_FORMSPREE_ID      | Optional public Formspree form ID. Configure the recipient and spam controls in Formspree. Leave blank to use the email link only |
+The [certificate catalogue](data/certificates.ts) holds the metadata for the public [certificate gallery](/certificates/). For each new certificate, place the PDF or image in `public/certificates/`, then add an entry in the catalogue. Ask ChatGPT to help prepare the change if useful. Review the document for personal information before committing it. Then push to `main`. GitHub Actions rebuilds the static gallery automatically.
 
-### Publishing a certificate
+There is no admin login or instant online upload. New certificates require a small source update and GitHub Pages deployment.
 
-1. Open `/admin`, sign in and choose **Add credential**.
-2. Enter the title, issuer, issue date and category. Add a credential ID, description and verification URL if available.
-3. Choose a PDF, JPEG or PNG up to 4 MiB. Images have a 20-megapixel limit. Preview the original carefully for personal information before publishing.
-4. Enable **Publish this credential** and save. The UI saves a draft, uploads the file and publishes the record. Alternatively, save a draft and publish later.
-5. Open `/certificates` in a separate private window to verify the result. New visits read the database. Reload an already open tab to see changes. There is no source edit or rebuild for future uploads.
-
-Use the row actions to edit, replace, unpublish or remove records. If a storage operation fails, review the notification, reopen the draft or retry pending cleanup. PDF preview depends on browser support. File validation checks structure and type but does not scan for malware. Only upload trusted documents.
-
-## Build and deploy
+## Check and build
 
 ```powershell
 npm.cmd run typecheck
 npm.cmd run lint
-npm.cmd test
 npm.cmd run build
-npm.cmd run test:browser
-npm.cmd run start
 ```
 
-The browser suite starts a temporary production server on loopback port 3187 and uses installed Chrome. It writes local screenshots to ignored `.qa/`. It checks anonymous API access and uses intercepted browser requests for the owner UI workflow. The SQL suite runs the real migration in PGlite with local stand-ins for Supabase schemas. Repeat the live checks in the vault guide against the configured project.
+`next build` exports the complete site to `out/`. The export includes the home page, certificate gallery, four project case studies, social preview, custom 404 page and the WebGL assets.
 
-For Vercel, import this directory as a Next.js project, use Node 24, set the environment variables in the production environment, and deploy. Use the final HTTPS origin for SITE_URL. For self-hosting, run the production build followed by `npm run start` behind HTTPS with a Node server. Allow multipart requests above 4 MiB including overhead. Keep the vault API uncached. A static export cannot serve the API.
+## Architecture
 
-Verify the social preview, email and social links, owner login, upload, preview, download, unpublish and delete on the deployed domain. Retain backups of the private bucket alongside database backups.
+| Path | Purpose |
+| --- | --- |
+| `app/` | Static page routes, layout and global styles |
+| `components/scene/` | React Three Fiber sculpture, GLSL shader and graceful fallback |
+| `components/` | Navigation, animations, case studies and certificate gallery |
+| `data/` | Personal profile, skills, projects and certificate catalogue |
+| `public/` | Compressed artwork, project images and future certificate files |
+| `.github/workflows/pages.yml` | Automated GitHub Pages build and deploy |
 
-## Code map
+The project details are grounded in the provided brief and the available local project documentation. CTFProof links to the verified [CTFProof-v1 repository](https://github.com/Nithinraj070/CTFProof-v1). The other project pages avoid inventing repository links or live demos. The cricket example uses records from the existing 2026 predictions export. The GameMetrics and GameChain interface images are captures of local project builds.
 
-| Path                                    | Responsibility                                                          |
-| --------------------------------------- | ----------------------------------------------------------------------- |
-| app/                                    | App Router pages, metadata, global styling, loading and error states    |
-| data/                                   | Profile, education, skills, competition result and project content      |
-| components/scene/                       | React Three Fiber canvas, procedural pieces, GLSL surface and fallback  |
-| components/Story.tsx                    | GSAP ScrollTrigger, entrance animation, local time and opt-in Web Audio |
-| components/Projects.tsx and Example.tsx | Project selection and case study examples                               |
-| components/vault/                       | Owner dashboard, public gallery and browser requests                    |
-| app/api/vault/ and lib/vault/           | Server authorization, Supabase clients, validation and API routes       |
-| supabase/migrations/                    | Postgres schema, private bucket, RLS and cleanup triggers               |
-| tests/                                  | Validation, policy and browser checks                                   |
-
-## Content provenance
-
-The personal details, skill list and competition result came from the project brief. CTFProof V1 refers to its [public repository](https://github.com/Nithinraj070/CTFProof-v1). The other case studies use local project documentation and code. The cricket example uses four rows from the project's 2026 held-out predictions. The GameMetrics screenshot shows only the statistics panel. The GameChain screenshot shows the interface with Sepolia selected and makes no claim of a live deployment. Unverified repository and demo links and unavailable résumé files are omitted.
-
-The volcanic landscape and metal texture are generated assets. The sculpture is rendered as interactive geometry. The social image is a capture of that composition. Fonts are bundled locally.
+The landscape and material textures are generated artwork. The central sculpture is live WebGL geometry.

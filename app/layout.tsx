@@ -4,11 +4,7 @@ import { GeistMono } from "geist/font/mono";
 import "@fontsource/barlow-condensed/latin-600.css";
 import "./globals.css";
 import { Navigation } from "@/components/Navigation";
-const site =
-  process.env.SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL
-    : "http://localhost:3000");
+const site = "https://nithinraj070.github.io/Nithinraj-Portfolio/";
 export const metadata: Metadata = {
   metadataBase: new URL(site),
   title: {

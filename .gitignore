@@ -8,3 +8,5 @@ next-env.d.ts
 *.log
 .vercel/
 out/
+public/certificates/*
+!public/certificates/.gitkeep

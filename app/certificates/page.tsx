@@ -1,8 +1,8 @@
-import { CertificateGallery } from "@/components/vault/CertificateGallery";
+import { CertificateGallery } from "@/components/CertificateGallery";
 
 export const metadata = {
   title: "Certificates — Nithinraj",
-  description: "A collection of professional certifications and credentials.",
+  description: "A growing collection of Nithinraj's course certificates and competition credentials.",
 };
 
 export default function CertificatesPage() {
