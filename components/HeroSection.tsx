@@ -22,18 +22,18 @@ export function HeroSection() {
           <span>13.0827° N · CHENNAI</span>
         </div>
 
-        {/* Interactive Core Inspection Portal over the 3D Sculpture */}
+        {/* Interactive Sculpture Separation Portal */}
         <button
           type="button"
           className="core-inspect-hit"
-          aria-label={expanded ? "Reassemble 3D singularity" : "Fracture and inspect 3D singularity"}
+          aria-label={expanded ? "Reassemble 3D sculpture" : "Separate and inspect 3D sculpture"}
           aria-pressed={expanded}
           onClick={toggleInspect}
-          data-cursor={expanded ? "CLOSE CORE" : "FRACTURE"}
+          data-cursor={expanded ? "CLOSE" : "SEPARATE"}
         >
           <span className="inspect-badge mono" data-hero-meta>
             <Sparkles size={13} />
-            {expanded ? "Core fractured · click to seal" : "Click core to fracture"}
+            {expanded ? "Layers separated · click to seal" : "Click sculpture to separate"}
           </span>
         </button>
 
@@ -76,9 +76,9 @@ export function HeroSection() {
                 className="ghost-pill magnetic"
                 onClick={toggleInspect}
                 aria-pressed={expanded}
-                data-cursor={expanded ? "SEAL" : "FRACTURE"}
+                data-cursor={expanded ? "SEAL" : "SEPARATE"}
               >
-                {expanded ? "Seal singularity" : "Fracture core"}
+                {expanded ? "Reassemble" : "Separate sculpture"}
               </button>
             </div>
           </div>
