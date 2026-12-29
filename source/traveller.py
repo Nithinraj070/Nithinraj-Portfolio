@@ -85,8 +85,8 @@ def cord(b,h,pts,r=.005,n=7):
     skin(rows)
 def ring(b,h,c,rx,rz,r):
     cord(b,h,[(c[0]+rx*cos(a*pi/10),c[1],c[2]+rz*sin(a*pi/10)) for a in range(21)],r)
-jeans='323749';fold='20243a';jacket='19375e';navy='10233d';piping='446088'
-skinTone='c77e51';hair='131c2b';red='c52e19';gold='efa747';leather='70432a';seam='b37a42';boot='482d22'
+jeans='323749';fold='20243a';jacket='213651';navy='10233d';piping='446088'
+skinTone='da905c';hair='131c2b';red='c52e19';gold='efa747';leather='70432a';seam='b37a42';boot='482d22'
 pelvis=joint('Hips',(0,.91,0));body=joint('Spine',(0,1.045,0),pelvis)
 neck=joint('Neck',(0,1.51,-.014),body);head=joint('Head',(0,1.58,-.03),neck)
 rings(pelvis,jeans,[(0,.848,0,.133,.081),(0,.93,0,.172,.123),(0,1.065,0,.146,.103)],16,.8)
@@ -97,8 +97,8 @@ for side in (-1,1):
     upper=joint('Thigh'+name,(x,.912,0),pelvis)
     lower=joint('Shin'+name,(x*1.21,.504,-.033),upper)
     foot=joint('Boot'+name,(x*1.42,.12,side*-.048),lower)
-    rings(upper,jeans,[(x*1.22,.477,-.034,.069,.082,.83),(x*1.22,.52,-.032,.085,.09),(x*1.18,.57,-.017,.074,.086,.8),(x*1.2,.60,-.026,.092,.098),(x*1.13,.64,-.018,.083,.087,.88),(x,.8,0,.094,.118),(x,.91,0,.092,.117),(x,.98,0,.074,.089)],18,.88,.015)
-    rings(lower,jeans,[(x*1.42,.151,-side*.04,.054,.056),(x*1.41,.202,-side*.039,.071,.069),(x*1.4,.224,-side*.034,.062,.062,.65),(x*1.38,.251,-side*.03,.076,.074),(x*1.34,.326,-side*.021,.071,.084),(x*1.29,.43,-.018,.068,.082),(x*1.24,.45,-.023,.083,.094,.7),(x*1.23,.491,-.033,.074,.081),(x*1.21,.524,-.031,.07,.079)],18,.91,.019)
+    rings(upper,jeans,[(x*1.22,.477,-.034,.069,.082,.83),(x*1.22,.52,-.032,.085,.09),(x*1.18,.57,-.017,.074,.086,.8),(x*1.2,.60,-.026,.092,.098),(x*1.13,.64,-.018,.083,.087,.88),(x,.8,0,.094,.118),(x,.91,0,.092,.117),(x,.98,0,.074,.089)],28,.88,.009)
+    rings(lower,jeans,[(x*1.42,.151,-side*.04,.054,.056),(x*1.41,.202,-side*.039,.071,.069),(x*1.4,.224,-side*.034,.062,.062,.65),(x*1.38,.251,-side*.03,.076,.074),(x*1.34,.326,-side*.021,.071,.084),(x*1.29,.43,-.018,.068,.082),(x*1.24,.45,-.023,.083,.094,.7),(x*1.23,.491,-.033,.074,.081),(x*1.21,.524,-.031,.07,.079)],28,.91,.011)
 
     finish('leather')
     x=x*1.42;z=-side*.048
@@ -107,7 +107,10 @@ for side in (-1,1):
     ring(foot,'291a1a',(x,.194,z),.068,.073,.016)
     ring(foot,leather,(x,.15,z),.066,.074,.01)
     block(foot,'c88d47',(x+.069*side,.15,z),(.004,.01,.014))
-    for k in range(3):
+    for k in range(4):
+        for sign in (-1,1):
+            egg(foot,'b78b48',(x+.04*sign,.096+.013*k,z-.122+k*.02),(.006,.005,.006),9,5)
+            cord(foot,'38231e',[(x+.04*sign,.097+.013*k,z-.122+k*.02),(x-.04*sign,.110+.013*k,z-.102+k*.02)],.0028,6)
         cord(foot,seam,[(x-.039,.096+k*.013,z-.122+k*.02),(x,.103+k*.013,z-.117+k*.02),(x+.039,.096+k*.013,z-.122+k*.02)],.004)
 
 # Keep one armature and one editable skin. The GLB groups triangles by finish.
@@ -199,8 +202,8 @@ for f in range(1,122,3):
     up=ease((p-.21)/.56);opening=ease((p-.48)/.42);read=ease((p-.42)/.43)
     key('Hips',quat(0,-.068*up,.014*sin(pi*p)),f)
     key('Spine',quat(-.073*read,-.138*up,-.026*sin(p*pi)),f)
-    key('Neck',quat(.08*sin(p*2*pi)-.09*read,-.05,0),f)
-    key('Head',quat(.082+.072*sin(p*2*pi)-.29*read,-.24+.21*up,.032*sin(2*pi*p)),f)
+    key('Neck',quat(.08*sin(p*2*pi)-.025*read,-.05,0),f)
+    key('Head',quat(.082+.072*sin(p*2*pi)+.16*read,-.24-.12*up,.032*sin(2*pi*p)),f)
     key('Fringe',quat(.08*sin(p*4*pi),.07*sin(p*4*pi),.03*cos(p*4*pi)),f)
     key('Satchel',quat(.047*up,0,-.042*sin(pi*p)),f)
     lift=V((.309*(1-up),.993+.347*up,-.128-.333*up-.068*sin(pi*up)))

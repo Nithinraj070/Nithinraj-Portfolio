@@ -237,6 +237,17 @@ for s in (-1,1):
     finish('brass')
     egg(pack,'db9750',(s*.229,1.137,.204),(.003,.008,.008),12,6)
 
+# Raised side gussets, roll-top binding and cinch straps over the curved body.
+for side in (-1,1):
+    finish('leather')
+    for z in (.14,.265):
+        path=[(side*x,y,z) for x,y in [(.16,1.032),(.182,1.075),(.19,1.185),(.192,1.265),(.188,1.35),(.172,1.394),(.14,1.422)]]
+        cord(pack,'97613e',path,.004,8)
+    path=[(side*x,y,z) for x,y,z in [(.16,1.30,.099),(.184,1.292,.13),(.193,1.28,.17),(.194,1.275,.21),(.192,1.274,.26),(.182,1.28,.29),(.162,1.287,.314)]]
+    _ribbon(pack,'45261c',path,.036,(side,0,0))
+    finish('brass')
+    cord(pack,'d09a51',[(side*.2,y,z) for y,z in [(1.253,.19),(1.296,.19),(1.296,.224),(1.253,.224),(1.253,.19)]],.0032,7)
+    cord(pack,'e0af62',[(side*.202,1.274,.19),(side*.202,1.274,.213)],.0026,6)
 # Curve the packed silhouette and roll its corners, including the hardware.
 # Keep the identical mapping for the GPU-instanced seam in materials.js.
 for idx,binding in enumerate(groups):
@@ -244,4 +255,9 @@ for idx,binding in enumerate(groups):
     x,nz,y=verts[idx]
     v=(y-1.192)/.246
     u=x/.19
-    verts[idx]=(x*(1.035-.145*v*v-.058*v),nz+.026*v*v+.017*u*u,y-.027*u*u*v)
+    soft=ease((.335+nz)/.07)
+    u2=min(1,u*u)
+    v2=min(1,v*v)
+    puff=soft*(.055*(1-v2)-.07*v2+.015*sin(y*48))
+    y+=soft*(.019*(1-u2)*v-.019*u2*v**3)
+    verts[idx]=(x*(1.035+puff-.145*v*v-.058*v),nz+.026*v*v+.017*u*u,y-.027*u*u*v)

@@ -27,7 +27,10 @@ def sleeve_surface(side, x, upper, forearm):
         (.882, .000,-.004,.068,.065,.98,0),
         (.860, .000,-.004,.058,.056,.92,0),
     ]
-    count=32
+    # Tight diagonal valleys alternate with wider, softly rolled crests.
+    sections=[tuple(mix(a,b,j/4) for a,b in zip(lo,hi))
+              for lo,hi in zip(sections,sections[1:]) for j in range(4)]+[sections[-1]]
+    count=40
     rows=[]
     for j,(y,dx,cz,rx,rz,shade,_) in enumerate(sections):
         row=[]
@@ -41,6 +44,15 @@ def sleeve_surface(side, x, upper, forearm):
             swirl+=sin(4*a-10*y)*cuff*.0028
             swirl+=sin(2*a+4*y)*shoulder*.002
             bow=sin(a+2.8*y)*(.0035*elbow+.002*shoulder)
+            volume=.008*ease((1.46-y)/.09)*ease((y-.87)/.07)
+            folds=0
+            for level,slope,width,amount in [(1.37,-.033,.021,.009),(1.234,.043,.019,.013),
+                    (1.181,-.038,.019,.015),(1.122,.026,.014,.014),(1.036,-.03,.014,.018),
+                    (.981,.023,.016,.013),(.931,-.017,.013,.012),(.898,.009,.01,.01)]:
+                phase=(y-level-slope*sin(a)-.008*cos(2*a+level*15))/width
+                folds+=amount*(math.exp(-phase*phase)-.62*math.exp(-((phase+1.18)/.7)**2))
+            swirl+=volume+folds*(.48+.27*cos(a+14*y))
+            shade*=1+folds*6
             v=V((x+side*dx+(rx+swirl)*cos(a),y+bow,cz+(rz+swirl)*sin(a)))
             # Crossing the joint with shared vertex weights avoids an elbow gap.
             wt=ease((1.168-y)/.15)
@@ -57,7 +69,7 @@ def stitch(parent, points, hue='b9956a', radius=.00135):
 
 def badge(side, upper):
     """Appliqué with a golden sunrise, snow crest, and sewn edge."""
-    x=side*.307
+    x=side*.317
     yc=1.294
     zc=-.008
     ry=.039
@@ -159,17 +171,17 @@ for s in (-1,1):
     badge(s,upper)
     # Palm is wider at the knuckles; curved fingers close around the journal edge.
     finish('skin')
-    egg(palm,skinTone,(x,.790,-.010),(.040,.056,.032),18,10)
+    egg(palm,skinTone,(x,.790,-.010),(.042,.059,.029),24,15)
     egg(palm,'b66f49',(x,.759,-.014),(.038,.019,.027),14,7)
     for finger in range(4):
         off=(finger-1.5)*.019
         dx=x+off
         length=.043-.005*abs(finger-1.5)
-        tipy=.721+.004*abs(finger-1.5)
+        tipy=.758-length+(.009 if finger==3 else 0)
         pts=[(dx,.760,-.016),(dx+off*.07,.746,-.030),
              (dx+off*.11,tipy,-.034),(dx+off*.13,tipy-.002,-.019)]
         cord(palm,skinTone,pts,[.0108,.0115,.0095,.006],9)
-        egg(palm,'d18a5d',pts[-1],(.006,.006,.0045),9,5)
+        egg(palm,'d18a5d',pts[-1],(.008,.008,.006),12,7)
         # A pair of small knuckle creases, short enough to avoid cartoon outlines.
         cord(palm,'aa6547',[(dx-.004,.741,-.039),(dx+.004,.741,-.039)],.0009,5)
     # Thumb folds under the book's outside edge, away from the page artwork.
@@ -177,3 +189,6 @@ for s in (-1,1):
            (x+s*.052,.750,-.048),(x+s*.030,.735,-.055)]
     cord(palm,skinTone,thumb,[.016,.015,.0125,.007],10)
     egg(palm,'d18a5d',thumb[-1],(.006,.006,.005),9,5)
+    # Nail bed on the thumb and an inset fold at its base.
+    egg(palm,'edaa80',(x+s*.039,.741,-.060),(.008,.011,.002),12,6,quat(0,0,-s*.49))
+    cord(palm,'995031',[(x+s*.028,.787,-.038),(x+s*.034,.779,-.04),(x+s*.036,.768,-.043)],[.0003,.0011,.0003],6)

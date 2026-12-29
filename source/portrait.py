@@ -25,16 +25,16 @@ for y,z,rx,rz in refine(sections):
         a=2*pi*i/64
         x=rx*sin(a)
         front=max(cos(a),0)**3
-        nose= .012*math.exp(-((y-1.627)/.016)**2-(x/.019)**2)
+        nose= .014*math.exp(-((y-1.627)/.013)**2-(x/.019)**2)
         ridge= .008*math.exp(-((y-1.648)/.032)**2-(x/.013)**2)
         socket=.006*math.exp(-((y-1.656)/.013)**2-((abs(x)-.051)/.025)**2)
-        lip=.006*math.exp(-((y-1.594)/.008)**2-(x/.034)**2)
+        lip=.004*math.exp(-((y-1.594)/.008)**2-(x/.034)**2)
         shade=.94+.13*front-.18*math.exp(-((y-1.555)/.021)**2)
         # Blend from neck to skull on one continuous surface, keeping the
         # under-chin contour local to the front third of each cross section.
         jaw=math.exp(-((y-1.55)/.014)**2)*front
         weight=ease((y-1.505)/.091)
-        row.append(add((x,y-.009*jaw,z-rz*signed(cos(a),.94)-.012*jaw+front*(socket-nose-ridge-lip)),skinTone,{neck:1-weight,head:weight},shade))
+        row.append(add((x,y-.012*jaw,z-rz*signed(cos(a),.94)-.018*jaw+front*(socket-nose-ridge-lip)),skinTone,{neck:1-weight,head:weight},shade))
     rows.append(row)
 skin(rows)
 for s in (-1,1):
@@ -47,7 +47,16 @@ for s in (-1,1):
     finish('hair')
     cord(head,'352329',[(s*.02,1.676,-.167),(s*.04,1.68,-.162),(s*.064,1.681,-.151),(s*.085,1.677,-.138)],[.001,.004,.004,.0004])
     cord(head,'211825',[(s*.027,1.654,-.162),(s*.048,1.652,-.154),(s*.064,1.654,-.148),(s*.079,1.657,-.136)],[.0006,.0023,.0026,.0006])
+    # Narrow almond lids wrap around the cheek plane.
+    finish('paper')
+    egg(head,'fae6c5',(s*.056,1.654,-.151),(.022,.009,.004),20,9,quat(0,-s*.43,0))
+    finish('hair')
+    egg(head,'38231d',(s*.051,1.655,-.158),(.008,.009,.0035),16,8)
+    egg(head,'100e1b',(s*.051,1.656,-.161),(.005,.006,.002),14,7)
+    egg(head,'fff1bc',(s*.049,1.659,-.163),(.0018,.0018,.001),9,5)
+    cord(head,'1e1420',[(s*.031,1.656,-.165),(s*.048,1.664,-.161),(s*.062,1.665,-.155),(s*.081,1.662,-.139),(s*.086,1.666,-.136)],[.0003,.002,.0027,.002,.0002],7)
     finish('skin')
+    cord(head,'934a32',[(s*.009,1.619,-.184),(s*.016,1.618,-.179),(s*.02,1.621,-.173)],[.0003,.0013,.0002])
 cord(head,'9f4b3a',[(-.027,1.594,-.163),(0,1.593,-.17),(.027,1.594,-.163)],[.0006,.0012,.0006])
 
 finish('hair')
@@ -148,7 +157,7 @@ for k in range(33):
     x=rng.uniform(-.27,.51)
     sign=-1 if a<-.39 or k in (12,16) else 1
     sweep=sign*rng.uniform(.46,.94)
-    reach=rng.uniform(.037,.069) if a<1.6 else rng.uniform(.018,.045)
+    reach=rng.uniform(.034,.056) if a<1.6 else rng.uniform(.023,.050)
     base=.037 if abs(a)<.92 else .021
     track=[]
     for j in range(15):
@@ -158,6 +167,6 @@ for k in range(33):
         n=V((u,cos(b),sin(b))).normalized()
         p=V((.128*n.x,1.698+.143*n.y,-.034+.137*n.z))
         d=base*sin(pi*t)**.8+reach*t**3+.013*sin(t*pi*1.5)**2
-        flick=V((.006*sin(k),.018,.014*sign))*t**5
+        flick=V((.006*sin(k),.022,.015*sign))*t**5
         track.append((p+n*d+flick,n))
-    lock(track,rng.uniform(.009,.021),rng.uniform(.25,.66))
+    lock(track,rng.uniform(.013,.026),rng.uniform(.25,.66))
