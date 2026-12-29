@@ -52,34 +52,112 @@ cord(head,'9f4b3a',[(-.027,1.594,-.163),(0,1.593,-.17),(.027,1.594,-.163)],[.000
 
 finish('hair')
 hair_tip=joint("Fringe",(0,1.774,-.01),head)
-# A continuous combed surface. Flow lines sweep from an offset part
-# through the longer crown and flatten into the sides above the ears.
+# Dark underlayer behind the overlapping locks, cut back at the temple.
+rng=random.Random(740)
+def scalp(a,t,lift=0):
+    n=V((cos(a)*sin(t),cos(t),sin(a)*sin(t)))
+    return V((.128*n.x,1.698+.143*n.y,-.034+.137*n.z))+n*lift
+def boundary(a):
+    return 1.79+.73*max(0,sin(a))**1.6-.38*max(0,-sin(a))
 rows=[]
-N=240
-for j in range(57):
-    v=j/56
+for j in range(19):
     row=[]
-    for i in range(N):
-        u=i*2*pi/N
-        a=u-1.65*(1-v)+.18*sin(u+1.3)*sin(pi*v)
-        back=max(0,sin(a))
-        front=max(0,-sin(a))
-        line=1.74+.70*back**1.5-.37*front+.04*sin(4*a+.6)
-        phase=19*u+.8*sin(5*u)+.35*sin(9*u+v)+.7*sin(2*u+3*v)
-        fine=57*u+1.9*sin(5*u)+.45*sin(12*u+v)
-        strand=.5+.5*cos(phase)
-        t=.003+v*(line+.036*strand+.014*sin(fine))
-        edge=ease((v-.79)/.21)
-        groove=(.005*(strand**.6-.48)+.0016*cos(fine)+.002*sin(8*u))*sin(t)**.65
-        radius=.143+.014*front-.013*ease((v-.45)/.5)-.012*edge+groove
-        if j==56:radius-=.018
-        x=radius*cos(a)*sin(t)-.039*(1-v)**2
-        z=-.032+(radius+.009)*sin(a)*sin(t)-.058*(1-v)**2
-        y=1.708+(.153+.034*(1-v)+groove)*cos(t)+.039*front*sin(t)**2+.008*cos(a)*sin(t)
-        shade=(.68+.36*strand+.095*cos(fine)+.055*sin(87*u))*(1-.28*edge)
-        w=.48*front*ease(v*4)*ease((1-v)*6)
-        idx=add((x,y,z),'211e29',{head:1-w,hair_tip:w},shade)
-        uv_custom[idx]=(i/N*3,v)
-        row.append(idx)
+    for i in range(72):
+        a=i*pi/36
+        row.append(add(scalp(a,.005+j/18*boundary(a),-.012 if j==18 else 0),'151420',head))
     rows.append(row)
 skin(rows)
+
+# Each blade has a soft ridged cross section and its own free tip.
+# Thin companion strands diverge from the same roots into the rim light.
+def blade(path,width,hue,weight,thin=False):
+    rows=[]
+    for j,(p,n) in enumerate(path):
+        t=j/(len(path)-1)
+        tangent=path[min(j+1,len(path)-1)][0]-path[max(0,j-1)][0]
+        side=tangent.cross(n).normalized()
+        normal=side.cross(tangent).normalized()
+        w=width*(.26+.86*sin(pi*t)**.64)*(1-t**3)+.00009
+        row=[]
+        for b in ([-1,0,1] if thin else [-1,-.78,-.43,-.18,.18,.56,.85,1]):
+            q=p+side*w*b+normal*w*(1-b*b)*.36
+            k=weight*ease(t)
+            idx=add(q,hue,{head:1-k,hair_tip:k},.68+.28*(1-b*b)+.08*cos(b*11))
+            uv_custom[idx]=((b+1)*.14,t)
+            row.append(idx)
+        rows.append(row)
+    for ra,rb in zip(rows,rows[1:]):
+        for k in range(len(ra)-1):
+            faces.append((ra[k],rb[k],rb[k+1],ra[k+1]))
+
+def lock(track,width,weight):
+    blade(track,width,rng.choice(['211d26','1e1c27','26212b','191925','24202a']),weight)
+    for _ in range(rng.choice([1,2,2,3])):
+        spread=rng.uniform(-1.3,1.3)
+        lift=rng.uniform(.001,.011)
+        trail=[]
+        for j,(p,n) in enumerate(track):
+            t=j/(len(track)-1)
+            direction=track[min(j+1,len(track)-1)][0]-track[max(0,j-1)][0]
+            offset=direction.cross(n).normalized()*spread*width*(.6+.55*t)
+            trail.append((p+offset+n*(lift*t+.004*sin(t*pi)),n))
+        blade(trail,rng.uniform(.00032,.00085),rng.choice(['342831','201c26','302933']),weight,True)
+
+# Stagger the layers above the ears, sweeping toward the nape.
+for layer,count in enumerate([32,29,24]):
+    for i in range(count):
+        a=2*pi*(i+rng.random()*.76)/count
+        sweep=.42*cos(a)+rng.uniform(-.36,.33)
+        end=boundary(a+sweep)+rng.uniform(-.1,.16)-layer*.32
+        start=max(.05,end-rng.uniform(.74,1.1))
+        height=rng.uniform(.011,.023)+layer*.004
+        tip=rng.uniform(.001,.018)
+        track=[]
+        for j in range(12):
+            t=j/11
+            az=a+sweep*t
+            lat=mix(start,end,t)
+            normal=(scalp(az,lat,1)-scalp(az,lat)).normalized()
+            lift=-.009*(1-t)+height*sin(pi*t)**.85+tip*t*t
+            track.append((scalp(az,lat,lift),normal))
+        lock(track,rng.uniform(.013,.024),max(0,-sin(a))*.38)
+
+# Long, lightly windblown crown locks run front to back with an uneven part.
+for i in range(48):
+    x=rng.uniform(-.87,.87)
+    start=rng.uniform(-1.45,-.44)
+    end=rng.uniform(.55,1.6)
+    height=rng.uniform(.028,.048)*(1-.5*abs(x))
+    drift=rng.uniform(-.32,.12)
+    tip=rng.uniform(.006,.039)
+    track=[]
+    for j in range(15):
+        t=j/14
+        angle=mix(start,end,t)
+        u=x+drift*t-.14*sin(pi*t)
+        n=V((u,sqrt(max(.03,1-u*u))*cos(angle),sqrt(max(.03,1-u*u))*sin(angle))).normalized()
+        p=V((.128*n.x,1.698+.143*n.y,-.034+.137*n.z))
+        lift=-.008*(1-t)+height*sin(pi*t)**.85+tip*t*t
+        track.append((p+n*lift+V((0,.015*t**4,.023*t**4)),n))
+    lock(track,rng.uniform(.012,.025),rng.uniform(.18,.53))
+
+# Art-directed wind accents, in the vertical plane of the profile.
+# Leave small wedges of sky between the lifted ends at the crown and nape.
+for k in range(33):
+    a=-1.33+3.66*(k+rng.uniform(-.33,.33))/33
+    x=rng.uniform(-.27,.51)
+    sign=-1 if a<-.39 or k in (12,16) else 1
+    sweep=sign*rng.uniform(.46,.94)
+    reach=rng.uniform(.037,.069) if a<1.6 else rng.uniform(.018,.045)
+    base=.037 if abs(a)<.92 else .021
+    track=[]
+    for j in range(15):
+        t=j/14
+        u=x+.19*sin(3*t+k)
+        b=a-sweep*(1-t)
+        n=V((u,cos(b),sin(b))).normalized()
+        p=V((.128*n.x,1.698+.143*n.y,-.034+.137*n.z))
+        d=base*sin(pi*t)**.8+reach*t**3+.013*sin(t*pi*1.5)**2
+        flick=V((.006*sin(k),.018,.014*sign))*t**5
+        track.append((p+n*d+flick,n))
+    lock(track,rng.uniform(.009,.021),rng.uniform(.25,.66))
