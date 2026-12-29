@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Nithinraj P. — Sky Ocean</title>
+    <meta name="theme-color" content="#041637" />
+    <meta
+      name="description"
+      content="Explore Nithinraj’s engineering notebook, projects, and cybersecurity competitions."
+    />
+    <link rel="icon" href="star.svg" />
+    <meta name="formspree-id" content="" />
+    <meta property="og:title" content="Nithinraj P. — Sky Ocean" />
+    <meta
+      property="og:description"
+      content="Follow my engineering journey through a flying journal, a sky of tools and three playable projects."
+    />
+    <meta property="og:type" content="website" />
+    <link
+      rel="canonical"
+      href="https://nithinraj070.github.io/Nithinraj-Portfolio/"
+    />
+    <meta
+      property="og:url"
+      content="https://nithinraj070.github.io/Nithinraj-Portfolio/"
+    />
+    <meta
+      property="og:image"
+      content="https://nithinraj070.github.io/Nithinraj-Portfolio/share.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="motion.css" />
+    <link rel="stylesheet" href="journal.css" />
+    <link rel="stylesheet" href="worlds.css" />
+    <link rel="stylesheet" href="journey.css" />
+    <link rel="stylesheet" href="cinema.css" />
+    <script src="app.js" defer></script>
+    <script src="manta.js" defer></script>
+    <script src="sounds.js" defer></script>
+    <script src="journal.js" defer></script>
+    <script src="worlds.js" defer></script>
+    <script src="ocean.js" defer></script>
+    <script src="journey.js" defer></script>
+    <script src="motion.js" defer></script>
+    <script src="cinema.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#about">Skip introduction</a>
+    <button id="open" aria-label="Open navigation" aria-haspopup="dialog">
+      Menu ☰
+    </button>
+    <button
+      id="audio"
+      aria-label="Ambient sound"
+      title="Ambient sound"
+      aria-pressed="false"
+    >
+      <span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span
+      ><b>Sound off</b>
+    </button>
+    <div id="progress" aria-hidden="true"></div>
+    <dialog id="menu" aria-label="Explore Sky Ocean">
+      <form method="dialog"><button>Close ×</button></form>
+      <strong class="mapname">Flight map</strong>
+      <nav>
+        <a href="#home">Home</a><a href="#about">About me</a
+        ><a href="#interests">Interests</a><a href="#stack">Tech stack</a
+        ><a href="#work">Selected work</a
+        ><a href="#achievements">Achievements</a
+        ><a href="#contact">Contact me</a>
+      </nav>
+      <div class="quick">
+        <a href="https://github.com/Nithinraj070">GitHub ↗</a
+        ><a href="https://www.linkedin.com/in/nithinraj-p-a177a9421/"
+          >LinkedIn ↗</a
+        ><a href="mailto:pnithinraj07@gmail.com">Email ↗</a>
+      </div>
+    </dialog>
+    <main>
+      <section id="home" aria-label="Nithinraj P.">
+        <div class="hero" aria-describedby="scene-description">
+          <span id="scene-description" class="sr-only"
+            >From a cliff above the clouds a traveller watches a celestial manta
+            follow a golden trail.</span
+          >
+          <div class="horizon" aria-hidden="true">
+            <img
+              id="sky"
+              src="sky.webp"
+              width="1672"
+              height="941"
+              fetchpriority="high"
+              alt=""
+            /><canvas id="weather"></canvas>
+          </div>
+          <div class="leviathan" aria-hidden="true">
+            <svg viewBox="0 0 1672 941" preserveAspectRatio="none">
+              <defs>
+                <clipPath id="silhouette">
+                  <path
+                    d="M755 114C797 60 934 85 1047 151Q1145 206 1186 209Q1237 201 1295 193Q1376 174 1347 141Q1375 142 1362 192Q1455 265 1493 196Q1499 184 1480 175Q1529 181 1461 251Q1441 266 1465 302Q1491 363 1472 397Q1464 341 1348 328Q1277 375 1109 404L1128 387Q1032 357 935 379Q875 394 792 411Q886 379 894 307Q907 251 855 163Q810 102 755 114Z"
+                  />
+                </clipPath>
+              </defs>
+              <image
+                href="home.webp"
+                width="1672"
+                height="941"
+                clip-path="url(#silhouette)"
+              /></svg
+            ><canvas id="swimmer"></canvas>
+          </div>
+          <canvas id="actor" aria-hidden="true"></canvas>
+          <div class="signature">
+            <h1>Nithinraj P.<sup aria-hidden="true">✦</sup></h1>
+            <span>Software engineering &amp; cybersecurity</span>
+          </div>
+          <nav class="waypoints" aria-label="Explore">
+            <a href="#about">About</a><a href="#interests">Interests</a
+            ><a href="#stack">Tech Stack</a><a href="#work">Work</a>
+          </nav>
+          <button aria-label="Menu" id="heroMenu">
+            Menu <span aria-hidden="true">☰</span></button
+          ><a class="below" href="#about">Scroll to explore ↓</a>
+        </div>
+        <div class="runway" aria-hidden="true"></div>
+      </section>
+      <section id="about" class="chapter">
+        <div class="wrap">
+          <div class="eyebrow">01 &nbsp; / &nbsp; About me</div>
+          <h2>My field notes</h2>
+          <p>Choose a bookmark, turn the page or tap a sketch.</p>
+          <div class="journal">
+            <div class="marks" aria-label="Bookmarks"></div>
+            <article id="leaf" aria-live="polite"></article>
+            <div class="pagebar">
+              <button id="prev" aria-label="Previous page">←</button
+              ><span id="page"></span><button id="next">Turn page →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="interests" class="chapter">
+        <div class="wrap">
+          <div class="eyebrow">02 &nbsp; / &nbsp; Interests</div>
+          <h2>What would you do?</h2>
+          <p>
+            Three decisions from the kinds of systems I like to build. Pick a
+            route and see where it leads.
+          </p>
+          <div class="route switch" aria-label="Choose a scenario"></div>
+          <div class="columns">
+            <div>
+              <div id="question"></div>
+              <div id="answers"></div>
+            </div>
+            <div class="result">
+              <div id="path" aria-hidden="true">
+                <span>✦</span><span>✦</span><span>✦</span>
+              </div>
+              <div id="outcome" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="stack" class="chapter">
+        <div class="wrap">
+          <div class="eyebrow">03 &nbsp; / &nbsp; Tech stack</div>
+          <h2>Draw a constellation</h2>
+          <p>
+            Tap a star or drag through several. Each star reveals a tool. Light
+            all the stars to complete the manta.
+          </p>
+          <div class="atlas">
+            <div>
+              <div id="map">
+                <svg viewBox="0 0 600 390" aria-hidden="true">
+                  <path id="outline"></path>
+                  <g id="lines"></g>
+                </svg>
+              </div>
+              <div class="stats">
+                <span id="found"></span
+                ><button id="reset">Clear trail ↺</button>
+              </div>
+            </div>
+            <div>
+              <div id="skill" aria-live="polite"></div>
+              <div id="index"></div>
+            </div>
+          </div>
+          <p class="note">
+            I’ve used AI assistance in my projects. These stars show what I’ve
+            explored and where I’ve used it. I’m still building fluency writing
+            code independently.
+          </p>
+        </div>
+      </section>
+      <section id="work" class="chapter">
+        <div class="wrap">
+          <div class="eyebrow">04 &nbsp; / &nbsp; Selected work</div>
+          <h2>Try a project</h2>
+          <div id="projects" class="switch"></div>
+          <div class="columns">
+            <article id="story"></article>
+            <div class="demo">
+              <div class="eyebrow">Interactive example · Sample data</div>
+              <div id="try"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="achievements" class="chapter">
+        <div class="wrap">
+          <div class="awards">
+            <div class="eyebrow">05 &nbsp; / &nbsp; Achievements</div>
+            <h2>Team log</h2>
+            <p>Competitions and the people I learn with.</p>
+            <div class="switch" id="events"></div>
+            <div id="event" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+      <section id="contact" class="chapter">
+        <div class="wrap">
+          <div class="letter">
+            <div class="eyebrow">06 &nbsp; / &nbsp; Contact me</div>
+            <h2>Send a sky letter</h2>
+            <p>
+              Tell me what you’re building, invite me to a CTF or ask about a
+              project.
+            </p>
+            <form id="mail">
+              <div class="postmark" aria-hidden="true">
+                <span>✦</span> SKY OCEAN
+              </div>
+              <div class="pair">
+                <label
+                  >Your name<input
+                    required
+                    name="name"
+                    autocomplete="name"
+                    maxlength="80"
+                    placeholder="Name"
+                    pattern=".*\S.*"
+                /></label>
+                <label
+                  >Reply email<input
+                    required
+                    type="email"
+                    autocomplete="email"
+                    name="email"
+                    maxlength="160"
+                    placeholder="you@example.com"
+                /></label>
+              </div>
+              <label
+                >Subject<select name="subject">
+                  <option>Project collaboration</option>
+                  <option>CTF invitation</option>
+                  <option>Question about CTFProof</option>
+                  <option>Question about GameMetrics</option>
+                  <option>Question about GameChain</option>
+                  <option>Just saying hello</option>
+                </select></label
+              >
+              <label
+                >Message<textarea
+                  required
+                  name="message"
+                  rows="4"
+                  maxlength="1200"
+                  placeholder="Hi Nithinraj, …"
+                ></textarea>
+              </label>
+              <div class="actions">
+                <button id="send" class="gold">Continue to Gmail ↗</button
+                ><button type="submit" id="alternative">Use email app</button>
+              </div>
+              <p class="note" id="mailNote" role="status">
+                Review your draft and press Send in Gmail or your email app.
+              </p>
+            </form>
+            <div class="links">
+              <a href="mailto:pnithinraj07@gmail.com">pnithinraj07@gmail.com</a
+              ><a href="https://github.com/Nithinraj070">GitHub ↗</a
+              ><a href="https://www.linkedin.com/in/nithinraj-p-a177a9421/"
+                >LinkedIn ↗</a
+              >
+            </div>
+          </div>
+          <a class="top" href="#home">Back to top ↑</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

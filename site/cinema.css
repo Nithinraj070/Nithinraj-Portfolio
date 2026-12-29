@@ -1,0 +1,65 @@
+#actor {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  pointer-events: none;
+  z-index: 0;
+}
+#home.cinema .runway {
+  height: 100svh;
+}
+#home.cinema .hero {
+  margin: 0 auto;
+}
+#home.cinema .hero {
+  position: sticky;
+  top: 0;
+}
+#home.cinema #actor {
+  display: block;
+}
+#home.cinema .horizon,
+#home.cinema .leviathan {
+  will-change: transform;
+}
+#home.cinema .signature,
+#home.cinema .waypoints a {
+  animation: none;
+}
+#home.cinema .waypoints {
+  z-index: 1;
+}
+@media (aspect-ratio > 112/100) {
+  #home.cinema .waypoints {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  #home.cinema .waypoints a {
+    pointer-events: auto;
+  }
+}
+#home.cinema #heroMenu {
+  z-index: 2;
+}
+#home.cinema .horizon:after {
+  opacity: calc(1 - var(--distance, 0));
+}
+#home.cinema .hero:after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 42%, transparent 40%, #05173488);
+  opacity: var(--distance, 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  #home.cinema {
+    padding-bottom: 0;
+  }
+  #home.cinema #actor {
+    display: none;
+  }
+}

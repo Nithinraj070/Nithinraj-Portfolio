@@ -1,0 +1,287 @@
+/* All layout and interactive controls work without the motion layer. */
+#flight {
+  pointer-events: none;
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+}
+.motion-art,
+.guide-stroke,
+.star-trace,
+.hero-current,
+.flare {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flying main {
+    overflow: clip;
+  }
+  .flying section {
+    overflow: clip;
+  }
+  .flying #home {
+    position: relative;
+    isolation: isolate;
+  }
+  .flying .hero {
+    transform-origin: 50% 71%;
+  }
+  .flying #home:after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 35%;
+    pointer-events: none;
+    background: linear-gradient(transparent, #0a315959 32%, #051734);
+    opacity: var(--haze, 0);
+  }
+  .flying .motion-art {
+    background: var(--paint-background);
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+    pointer-events: none;
+  }
+
+  .flying .chapter:is(#about, #interests, #work, #achievements, #contact) {
+    background: #051734;
+  }
+  @media (max-width: 1100px) {
+    .flying #about .motion-art {
+      background-size: var(--paint-background-size);
+    }
+  }
+  @media (max-width: 760px) {
+    .flying #about .motion-art {
+      background-position: var(--paint-background-position);
+    }
+    .flying .small {
+      position: relative;
+      z-index: 1;
+      background: #031336;
+    }
+  }
+  @media (min-width: 761px) and (max-width: 1100px) {
+    .flying #achievements .motion-art {
+      background-position: var(--paint-background-position);
+    }
+  }
+  .flying #stack:before {
+    background-position:
+      0 var(--sky-shift),
+      15px calc(9px + var(--sky-shift) * 0.4);
+  }
+  .flying .wrap {
+    position: relative;
+    z-index: 1;
+  }
+  .flying h2 {
+    position: relative;
+    width: fit-content;
+  }
+  .flying .guide-stroke {
+    position: absolute;
+    bottom: -0.12em;
+    left: 1%;
+    width: 96%;
+    height: 0.23em;
+    overflow: visible;
+    pointer-events: none;
+    display: block;
+    color: #ffda81;
+    filter: drop-shadow(0 1px 4px #f9a5397a);
+  }
+  .flying h2:after {
+    transform: rotate(var(--spin, 0deg));
+    transform-origin: center;
+  }
+  .flying .star-trace {
+    display: block;
+    fill: none;
+    stroke: #ffe19c;
+    stroke-width: 1.9;
+    filter: drop-shadow(0 0 4px #ffb341);
+    pointer-events: none;
+  }
+  .flying .hero-current {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    mix-blend-mode: screen;
+  }
+  .hero-current .wave {
+    animation: flash 7s linear infinite;
+    stroke-linecap: round;
+    stroke-dasharray: 0.012 0.985;
+    stroke-width: 3;
+    filter: drop-shadow(0 0 5px #ffae38);
+  }
+  .hero-current .wave.faint {
+    stroke-dasharray: 0.002 0.396;
+    animation-duration: 13s;
+    opacity: 0.85;
+  }
+  .hero-current .wave.blue {
+    stroke-width: 2;
+    stroke-dasharray: 0.08 0.92;
+    animation-duration: 4s;
+  }
+  @keyframes flash {
+    to {
+      stroke-dashoffset: -1;
+    }
+  }
+  .hero-current .pool {
+    animation: sun 6s ease-in-out infinite alternate;
+    transform-origin: 62% 69%;
+  }
+  @keyframes sun {
+    from {
+      opacity: 0.22;
+      scale: 0.84;
+    }
+    to {
+      opacity: 0.9;
+      scale: 1.3;
+    }
+  }
+  .flying #map button b {
+    display: inline-block;
+    transform: scale(var(--appear, 1)) rotate(var(--roll, 0deg));
+  }
+  .flying .journal {
+    transform-origin: 15% 70%;
+    transform-style: preserve-3d;
+  }
+  .flying .marks button {
+    transition: background 0.25s;
+  }
+  .flying .switch button {
+    transition:
+      color 0.25s,
+      border-color 0.25s;
+  }
+  .flying .switch button[aria-pressed="true"] {
+    text-shadow: 0 0 15px #f7a11566;
+  }
+  .flying .demo {
+    transform-origin: 85% 60%;
+  }
+  .flying #path:before {
+    transform-origin: left;
+    scale: var(--path, 1) 1;
+  }
+  .flying .flare {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    mix-blend-mode: screen;
+  }
+  .flying #contact .flare {
+    background:
+      radial-gradient(ellipse 42% 15% at 70% 18%, #00fca53d, transparent),
+      radial-gradient(ellipse 20% 8% at 85% 40%, #12eaa223, transparent);
+    animation: aurora 9s ease-in-out infinite alternate;
+  }
+  @keyframes aurora {
+    0% {
+      transform: translate(9%, -5%) rotate(-20deg);
+      opacity: 0.25;
+    }
+    55% {
+      opacity: 1;
+    }
+    100% {
+      transform: translate(-8%, 3%) rotate(-6deg);
+      opacity: 0.5;
+    }
+  }
+  .flying #about .flare {
+    background: conic-gradient(
+      from 100deg at 59% 41%,
+      transparent 0 6deg,
+      #ffd68435 9deg,
+      transparent 12deg,
+      #ffdc9420 15deg,
+      transparent 30deg,
+      #ffdb7944 34deg,
+      transparent 44deg
+    );
+    mask-image: radial-gradient(ellipse 60% 70% at 59% 41%, black, transparent);
+    transform-origin: 59% 41%;
+  }
+  .flying #work .flare {
+    background: radial-gradient(
+      ellipse 30% 18% at 83% 12%,
+      #ffc95245,
+      transparent
+    );
+  }
+  .flying #achievements .flare {
+    background: radial-gradient(
+      ellipse 28% 22% at 25% 35%,
+      #238bff4a,
+      transparent
+    );
+  }
+  .flying :is(.motion-art, .flare, .hero, .guide-stroke, .star-trace) {
+    backface-visibility: hidden;
+  }
+  .flying .chapter:focus-within :focus-visible {
+    opacity: 1 !important;
+  }
+  .flying .links a,
+  .flying .gold,
+  .flying .pagebar button {
+    transition:
+      translate 0.2s,
+      box-shadow 0.25s;
+  }
+  .flying .links a:hover,
+  .flying .gold:hover,
+  .flying .pagebar button:hover {
+    translate: 0 -3px;
+  }
+  .flying .gold:hover {
+    box-shadow: 0 4px 25px #ffa72c40;
+  }
+  @media (max-width: 760px) {
+    .flying .guide-stroke {
+      max-width: 75%;
+      bottom: -0.06em;
+    }
+    .flying #home:after {
+      display: none;
+    }
+    .flying #about .flare {
+      height: 325px;
+    }
+    .flying #contact .flare {
+      top: 50%;
+      height: 50%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #flight {
+    display: none;
+  }
+}
+
+.flying .switch {
+  position: relative;
+  z-index: 1;
+}

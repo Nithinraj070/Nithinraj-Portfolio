@@ -1,0 +1,236 @@
+/* Paper, ink and fine gold lines for the notebook and star atlas. */
+.journal .marks {
+  max-width: 96%;
+  gap: 4px;
+}
+.journal .marks button {
+  flex: 0 0 auto;
+  padding: 8px clamp(6px, 0.7vw, 11px);
+  font-size: clamp(11px, 0.8vw, 13px);
+}
+#leaf {
+  position: relative;
+  isolation: isolate;
+}
+#leaf .ink-page {
+  position: relative;
+}
+#leaf .ink-margin {
+  margin: 12px 0 5px;
+  border-top: 1px solid #71442f44;
+  color: #78472c;
+  font-size: 0.84em;
+}
+.ink-margin summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  cursor: pointer;
+  width: fit-content;
+  font:
+    700 1.06em/1.3 Ink,
+    cursive;
+}
+.ink-margin summary::-webkit-details-marker {
+  display: none;
+}
+.ink-margin svg {
+  width: 78px;
+  height: 34px;
+  flex: 0 0 auto;
+}
+.ink-margin[open] svg path,
+.ink-margin[open] svg circle {
+  stroke-dasharray: 250;
+  animation: ink-draw 1.1s ease both;
+}
+.ink-margin p {
+  font-size: 0.98em !important;
+  color: #673f2b !important;
+}
+.ink-flip {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  padding: inherit;
+  background: linear-gradient(
+    90deg,
+    #d8b778,
+    #fff2cd 12%,
+    #fff2cd 78%,
+    #d8b778
+  );
+  border-radius: inherit;
+  box-shadow:
+    4px 3px 16px #38291655,
+    inset -12px 0 22px #78472c22;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  animation: sheet-turn 0.68s cubic-bezier(0.42, 0.06, 0.22, 1) both;
+}
+.ink-flip.backward {
+  transform-origin: right center;
+  animation-name: sheet-back;
+}
+@keyframes sheet-turn {
+  0% {
+    transform: perspective(1100px) rotateY(0);
+    opacity: 1;
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(1100px) rotateY(-104deg);
+    opacity: 0;
+  }
+}
+@keyframes sheet-back {
+  0% {
+    transform: perspective(1100px) rotateY(0);
+    opacity: 1;
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(1100px) rotateY(104deg);
+    opacity: 0;
+  }
+}
+@keyframes ink-draw {
+  from {
+    stroke-dashoffset: 250;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.atlas-progress {
+  height: 2px;
+  margin: 8px 0;
+  background: #b8dafa33;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.atlas-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #7cceff, #ffe098);
+  box-shadow: 0 0 9px #ffcb72;
+  transition: width 0.55s ease;
+}
+.atlas-related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 10px;
+}
+.atlas-related small {
+  flex-basis: 100%;
+  color: #afcaeb;
+}
+.atlas-related button {
+  border-bottom: 1px solid #ffdc8988;
+  color: #ffdc89;
+  padding: 4px 1px;
+  cursor: pointer;
+}
+#map.done {
+  animation: atlas-awaken 1.4s ease-out 1;
+}
+@keyframes atlas-awaken {
+  0% {
+    filter: brightness(1);
+  }
+  35% {
+    filter: brightness(1.65) drop-shadow(0 0 12px #ffc973);
+  }
+  100% {
+    filter: brightness(1);
+  }
+}
+.trophy-art {
+  width: min(100%, 340px);
+  color: #ffdc89;
+  margin: 8px 0 12px;
+  filter: drop-shadow(0 0 10px #ffb73e66);
+}
+.trophy-art[hidden] {
+  display: none;
+}
+.trophy-art svg {
+  display: block;
+  width: min(180px, 65%);
+}
+.trophy-art summary {
+  cursor: pointer;
+  color: #ffdc89;
+  font-size: 0.85em;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.trophy-art p {
+  color: #c5d9f6;
+  font-size: 0.85em;
+}
+.trophy-cup {
+  transform-origin: 50% 50%;
+  animation: cup-rise 1.1s ease-out both;
+}
+.trophy-orbits {
+  transform-origin: 50% 50%;
+  animation: orbit-wake 1.3s ease-out both;
+}
+@keyframes cup-rise {
+  from {
+    opacity: 0;
+    transform: translateY(9px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes orbit-wake {
+  from {
+    opacity: 0;
+    transform: rotate(-15deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 760px) {
+  .journal .marks {
+    gap: 3px;
+    max-width: 98%;
+    left: 1%;
+  }
+  .journal .marks button {
+    padding: 8px 6px;
+    font-size: 11px;
+  }
+  .ink-margin svg {
+    width: 62px;
+  }
+}
+@media (max-width: 350px) {
+  .journal .marks button {
+    padding: 8px 4px;
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ink-flip {
+    display: none;
+  }
+  .atlas-progress span {
+    transition: none;
+  }
+}

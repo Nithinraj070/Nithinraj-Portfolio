@@ -1,0 +1,199 @@
+/* Project illustrations sit above the existing interactive examples. */
+#work .demo {
+  min-width: 0;
+}
+.world-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: -1px -1px 24px;
+  aspect-ratio: 640 / 290;
+  border: 1px solid #9fd2e44d;
+  border-radius: 12px;
+  background: #091d40;
+}
+.world-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.world-caption {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px 8px;
+  color: #f9e6bd;
+  background: linear-gradient(transparent, #04142ce8 38%);
+  pointer-events: none;
+}
+.world-caption span {
+  font-weight: 650;
+  font-size: clamp(13px, 1.1vw, 17px);
+}
+.world-caption small {
+  font-size: 10px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.world-cloud {
+  animation: ws-drift 12s ease-in-out infinite alternate;
+}
+.world-scan {
+  transform-origin: 316px 43px;
+  animation: ws-scan 5s ease-in-out infinite alternate;
+}
+.world-checked .world-scan {
+  filter: drop-shadow(0 0 7px #8af6ee);
+}
+.world-bridge {
+  stroke-dashoffset: 0;
+  animation: ws-bridge 9s linear infinite;
+}
+.world-token {
+  transition: transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
+  filter: drop-shadow(0 0 5px #ffe1a2);
+}
+.world-owner {
+  transition: opacity 0.3s;
+}
+.world-phone {
+  position: absolute;
+  z-index: 1;
+  height: 82%;
+  aspect-ratio: 0.54;
+  left: 50%;
+  top: 3%;
+  transform: translateX(-50%) rotate(-5deg);
+  padding: 2.4% 1.2%;
+  background: linear-gradient(
+    120deg,
+    #91b8c7,
+    #293c55 19%,
+    #071629 45%,
+    #9bafb9 82%,
+    #273956
+  );
+  border: 1px solid #b5d3df;
+  border-radius: 12% / 7%;
+  box-shadow:
+    8px 13px 20px #020d25a8,
+    inset 0 0 0 2px #18273e;
+  touch-action: pan-y;
+}
+.world-phone-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 10% / 6%;
+  overflow: hidden;
+  background: #0a2343;
+}
+.world-screen-slide {
+  height: 100%;
+  width: 100%;
+}
+.world-screen-slide[hidden] {
+  display: none;
+}
+.world-screen-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.world-sample {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4%;
+  padding: 9%;
+  color: #fce4ad;
+  background: linear-gradient(160deg, #1c4977, #081c3c);
+  font-size: clamp(8px, 0.8vw, 12px);
+}
+.world-sample strong {
+  font-size: 2em;
+  line-height: 1;
+}
+.world-chart {
+  display: flex;
+  height: 42%;
+  gap: 7%;
+  align-items: end;
+}
+.world-chart i {
+  flex: 1;
+  height: var(--bar);
+  background: linear-gradient(#ffd792, #56aabf);
+  border-radius: 2px 2px 0 0;
+}
+.world-screen-nav {
+  position: absolute;
+  z-index: 2;
+  top: 9%;
+  right: 3%;
+  display: grid;
+  gap: 3px;
+  justify-items: end;
+}
+.world-screen-nav button {
+  padding: 3px 7px;
+  border-radius: 20px;
+  border: 1px solid #b8d5ff55;
+  background: #061735d9;
+  color: #e4eefb;
+  font-size: clamp(10px, 0.8vw, 13px);
+}
+.world-screen-nav button[aria-pressed="true"] {
+  color: #ffe1a2;
+  border-color: #ffe1a2;
+}
+@keyframes ws-drift {
+  from {
+    transform: translateX(-8px);
+  }
+  to {
+    transform: translateX(8px);
+  }
+}
+@keyframes ws-scan {
+  from {
+    transform: rotate(-12deg);
+  }
+  to {
+    transform: rotate(12deg);
+  }
+}
+@keyframes ws-bridge {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+@media (max-width: 480px) {
+  .world-caption {
+    padding: 6px 9px;
+  }
+  .world-caption small {
+    font-size: 8px;
+  }
+  .world-screen-nav {
+    top: 4%;
+  }
+  .world-screen-nav button {
+    padding: 3px 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .world-cloud,
+  .world-scan,
+  .world-bridge {
+    animation: none;
+  }
+  .world-token,
+  .world-owner {
+    transition: none;
+  }
+}

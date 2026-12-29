@@ -1,9 +1,7 @@
-# Nithinraj P. — Digital Monolith
+# Nithinraj P. — Sky Ocean
 
-A personal portfolio exploring software engineering, cybersecurity and creative technology through interactive 3D and project case studies.
+[Explore my portfolio](https://nithinraj070.github.io/Nithinraj-Portfolio/)
 
-**Visit the portfolio:** [nithinraj070.github.io/Nithinraj-Portfolio](https://nithinraj070.github.io/Nithinraj-Portfolio/)
+I study Computer Science Engineering at VIT Chennai. Sky Ocean is an illustrated journey through my work in software engineering, cybersecurity and creative technology.
 
-## Certificates
-
-The [certificate gallery](https://nithinraj070.github.io/Nithinraj-Portfolio/certificates/) grows as new credentials arrive. When you have a certificate to add, ask ChatGPT to help update the gallery.
+Explore CTFProof, GameMetrics and GameChain, or follow the constellations to see how I use different technologies.

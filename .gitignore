@@ -10,3 +10,4 @@ next-env.d.ts
 out/
 public/certificates/*
 !public/certificates/.gitkeep
+source/*.blend*
