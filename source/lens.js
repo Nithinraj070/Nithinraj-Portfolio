@@ -54,6 +54,14 @@ export function lens(renderer, camera, horizon) {
           result=mix(base,accum/weight,smoothstep(.61,1.36,coc));
         }
         if(result.a>.001)result.rgb/=result.a;
+        // Fine sepia linework at occlusion boundaries, inside the silhouette.
+        if(base.a>.3){
+          vec2 dx=vec2(texel.x,0.), dy=vec2(0.,texel.y);
+          float gap=max(max(distanceAt(st+dx),distanceAt(st-dx)),
+                        max(distanceAt(st+dy),distanceAt(st-dy)))-z;
+          float edge=smoothstep(.011,.043,gap/max(.7,z));
+          result.rgb=mix(result.rgb,vec3(.009,.005,.014),edge*.72);
+        }
         gl_FragColor=result;
         #include <colorspace_fragment>
         gl_FragColor.rgb*=gl_FragColor.a;
@@ -93,7 +101,7 @@ export function lens(renderer, camera, horizon) {
         camera.matrixWorldInverse,
       );
       uniforms.focus.value = -T.MathUtils.lerp(head.z, leaf.z, read * 0.63);
-      uniforms.aperture.value = (lowPower ? 5.5 : 7.2) * close;
+      uniforms.aperture.value = (lowPower ? 3.6 : 4.4) * close;
       renderer.setRenderTarget(target);
       renderer.render(stage, camera);
       renderer.setRenderTarget(null);

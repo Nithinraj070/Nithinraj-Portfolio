@@ -1,3 +1,4 @@
+import { paintTraveller, brushSheet } from "./paint.js";
 import * as T from "three";
 
 const tau = Math.PI * 2;
@@ -196,6 +197,7 @@ export function dress(figure, stage, renderer) {
   });
   if (!skins.length) throw new Error("Traveller skin missing");
   const mats = {};
+  const brushes = brushSheet();
   const isSmall = matchMedia("(max-width:760px)").matches;
   if (
     renderer.extensions.has("EXT_color_buffer_float") ||
@@ -297,6 +299,7 @@ export function dress(figure, stage, renderer) {
         );
       };
     }
+    paintTraveller(material, brushes, name, paper);
     skin.material.dispose();
     skin.material = material;
     mats[name] = material;
