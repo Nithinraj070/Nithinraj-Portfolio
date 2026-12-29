@@ -1,4 +1,4 @@
-"""Head, ears, soft waves and hairline. Local Y-up coordinates in metres."""
+"""Head, ears, swept hair and hairline. Local Y-up coordinates in metres."""
 finish('skin')
 # Cross-sections follow the mandible and cheek. Sculpt the bridge and lips
 # directly into the same surface, avoiding intersecting spheres at the chin.
@@ -52,72 +52,34 @@ cord(head,'9f4b3a',[(-.027,1.594,-.163),(0,1.593,-.17),(.027,1.594,-.163)],[.000
 
 finish('hair')
 hair_tip=joint("Fringe",(0,1.774,-.01),head)
-# Close-cut nape, a side part and a loose crown. Every curl follows its
-# own arc along the scalp, burying the root and folding the tip back in.
-rng=random.Random(732)
-def hairline(a):
-    return 1.79+.7*max(0,sin(a))**1.4-.26*max(0,-sin(a))+.042*sin(5*a)
-def scalp(a,t):
-    edge=ease((t/hairline(a)-.62)/.38)
-    wave=.003*sin(a*5+2*t)*sin(t)**2+.002*sin(a*9-4*t)*sin(t)
-    sh=.143-.017*edge+wave
-    return V((sh*cos(a)*sin(t),1.702+.147*cos(t)+.011*sin(t)*cos(a+.7),-.034+(sh+.009)*sin(a)*sin(t)))
+# A continuous combed surface. Flow lines sweep from an offset part
+# through the longer crown and flatten into the sides above the ears.
 rows=[]
-for j in range(24):
+N=240
+for j in range(57):
+    v=j/56
     row=[]
-    for i in range(72):
-        a=i*pi/36
-        t=hairline(a)*(.003+.997*j/23)
-        p=scalp(a,t)
-        if j==23:p-=V((cos(a),0,sin(a)))*.015
-        row.append(add(p,'181520',head,.7+.32*sin(t)+.055*sin(a*27+4*t)))
+    for i in range(N):
+        u=i*2*pi/N
+        a=u-1.65*(1-v)+.18*sin(u+1.3)*sin(pi*v)
+        back=max(0,sin(a))
+        front=max(0,-sin(a))
+        line=1.74+.70*back**1.5-.37*front+.04*sin(4*a+.6)
+        phase=19*u+.8*sin(5*u)+.35*sin(9*u+v)+.7*sin(2*u+3*v)
+        fine=57*u+1.9*sin(5*u)+.45*sin(12*u+v)
+        strand=.5+.5*cos(phase)
+        t=.003+v*(line+.036*strand+.014*sin(fine))
+        edge=ease((v-.79)/.21)
+        groove=(.005*(strand**.6-.48)+.0016*cos(fine)+.002*sin(8*u))*sin(t)**.65
+        radius=.143+.014*front-.013*ease((v-.45)/.5)-.012*edge+groove
+        if j==56:radius-=.018
+        x=radius*cos(a)*sin(t)-.039*(1-v)**2
+        z=-.032+(radius+.009)*sin(a)*sin(t)-.058*(1-v)**2
+        y=1.708+(.153+.034*(1-v)+groove)*cos(t)+.039*front*sin(t)**2+.008*cos(a)*sin(t)
+        shade=(.68+.36*strand+.095*cos(fine)+.055*sin(87*u))*(1-.28*edge)
+        w=.48*front*ease(v*4)*ease((1-v)*6)
+        idx=add((x,y,z),'211e29',{head:1-w,hair_tip:w},shade)
+        uv_custom[idx]=(i/N*3,v)
+        row.append(idx)
     rows.append(row)
 skin(rows)
-def curl(parent,points,width,hue,sides=8):
-    rows=[]
-    axis=V((0,1,0))
-    for i,p in enumerate(points):
-        u=i/(len(points)-1)
-        tangent=(points[min(i+1,len(points)-1)]-points[max(0,i-1)]).normalized()
-        if abs(axis.dot(tangent))>.995:axis=V((1,0,0))
-        lateral=tangent.cross(axis).normalized()
-        axis=lateral.cross(tangent).normalized()
-        radius=width*(.19+.86*sin(pi*u)**.76)*(1-.35*u**4)
-        row=[]
-        for k in range(sides):
-            b=2*pi*k/sides
-            q=p+radius*(lateral*cos(b)+axis*.88*sin(b))
-            idx=add(q,hue,parent,.81+.19*sin(pi*u)+.04*cos(3*b))
-            uv_custom[idx]=(k/sides,u)
-            row.append(idx)
-        rows.append(row)
-    skin(rows)
-for ring,(latitude,count) in enumerate(((.15,4),(.43,10),(.72,15),(1.02,18),(1.32,22),(1.58,20),(1.84,12),(2.08,8))):
-    for i in range(count):
-        a=2*pi*(i+rng.uniform(-.22,.22)+ring*.45)/count
-        t=latitude+rng.uniform(-.09,.09)
-        if t>hairline(a)-.115:continue
-        p=scalp(a,t)
-        normal=V((cos(a)*sin(t),cos(t),sin(a)*sin(t)))
-        side=V((-sin(a),0,cos(a)))
-        down=V((cos(a)*cos(t),-sin(t),sin(a)*cos(t)))
-        angle=rng.uniform(-.8,.48)+.46*cos(a)
-        along=side*cos(angle)+down*sin(angle)
-        cross=down*cos(angle)-side*sin(angle)
-        fullness=1-.63*ease((t-.87)/.9)
-        w=rng.uniform(.015,.023)*fullness
-        r=rng.uniform(.026,.043)*fullness
-        height=rng.uniform(.012,.023)*fullness
-        arc=rng.uniform(2.6,4.4)
-        phase=rng.uniform(-.5,.5)
-        parent=hair_tip if sin(a)<-.42 and t<1.68 else head
-        points=[]
-        for j in range(14):
-            u=j/13
-            f=arc*(u-.5)+phase
-            points.append(p+along*(r*sin(f))+cross*(r*.62*cos(f))+
-                          normal*((height+.017)*sin(pi*u)**.8-.017-.006*u))
-        curl(parent,points,w,rng.choice(['181521','201b26','231d26','1c1924','161521','28202b']))
-        if rng.random()<.82 and t<1.6:
-            fine=[pt+normal*(w*.83+.003*sin(pi*j/13))+cross*w*.35 for j,pt in enumerate(points)]
-            curl(parent,fine,.00125,'392c31',5)
